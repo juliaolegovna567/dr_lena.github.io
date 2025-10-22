@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Лена!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #fffaf5 0%, #fef9f6 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fffaf5 0%, #ffeef0 100%);
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #e63946;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 40px;
+        }
+
+        .message h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e63946;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .message-content {
+            font-size: 1.2rem;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .message-content p {
+            margin-bottom: 20px;
+        }
+
+        .reasons {
+            background: linear-gradient(135deg, #ffeef0 0%, #fff0f5 100%);
+        }
+
+        .reasons h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e63946;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .reasons-list {
+            list-style: none;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .reasons-list li {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid #e63946;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: transform 0.3s ease;
+        }
+
+        .reasons-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .reasons-list li i {
+            color: #e63946;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        .playlist {
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaf5 100%);
+        }
+
+        .playlist h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e63946;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .songs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .song {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .song:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+        }
+
+        .song-cover {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e63946, #ff85a2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .song-title {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #e63946;
+            margin-bottom: 5px;
+        }
+
+        .song-artist {
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .song-description {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .play-btn {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .play-btn:hover {
+            background: #ff4d4d;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .play-btn i {
+            margin-right: 8px;
+        }
+
+        .slider {
+            background: linear-gradient(135deg, #ffeef0 0%, #fffaf5 100%);
+        }
+
+        .slider h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e63946;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            position: relative;
+            min-width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #e63946;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ffb8c2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #e63946;
+            transform: scale(1.2);
+        }
+
+        .final {
+            background: linear-gradient(135deg, #fffaf5 0%, #ffeef0 100%);
+        }
+
+        .final h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #e63946;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .final p {
+            font-size: 1.3rem;
+            color: #666;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 35px;
+            color: #e63946;
+            animation: fall linear forwards;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .message h2,
+            .reasons h2,
+            .playlist h2,
+            .slider h2,
+            .final h2 {
+                font-size: 2rem;
+            }
+            
+            .slide {
+                height: 400px;
+            }
+
+            .songs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .heart {
+                font-size: 28px;
+            }
+
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 40px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .reasons-list li {
+                font-size: 1.1rem;
+                padding: 12px 15px;
+            }
+
+            .song {
+                padding: 20px;
+            }
+
+            .slide {
+                height: 300px;
+            }
+        }
+
+        .interactive-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            color: #e63946;
+            animation: growAndFade 1.5s ease-out forwards;
+            z-index: 10000;
+        }
+
+        @keyframes growAndFade {
+            0% {
+                transform: scale(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.5) translateY(-20px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+
+    <section class="hero">
+        <h1>С Днем Рождения, моя лпшка!</h1>
+    </section>
+
+    <section class="message">
+        <h2>Дорогая, Лена!</h2>
+        <div class="message-content">
+            <p>В этот особенный день я хочу сказать тебе, как сильно я ценю нашу дружбу! Ты - тот человек, с которым можно делиться самыми сокровенными мыслями, смеяться до слез и просто быть собой.</p>
+            <p>Помнишь, как несколько лет назад мы обедали хлебцами на детской площадке? Такие милые воспоминания делают нашу дружбу по-настоящему особенной!</p>
+            <p>Я желаю тебе бесконечного счастья, удивительных приключений, верных друзей и, конечно же, любви! Пусть каждый твой день будет наполнен радостными событиями и теплыми улыбками.</p>
+            <p>Знай, что я всегда рядом и готова поддержать тебя в любой ситуации!</p>
+        </div>
+    </section>
+
+    <section class="reasons">
+        <h2>10 причин почему ты лучшая</h2>
+        <ul class="reasons-list">
+            <li><i class="fas fa-magic"></i>С тобой даже обычные дни превращаются в приключения</li>
+            <li><i class="fas fa-sun"></i>Твоя энергия заряжает позитивом всех вокруг</li>
+            <li><i class="fas fa-laugh"></i>С тобой можно быть самой собой и не бояться осуждения</li>
+            <li><i class="fas fa-hand-holding-heart"></i>Ты умеешь слушать и давать мудрые советы</li>
+            <li><i class="fas fa-star"></i>Твоё чувство юмора заставляет смеяться до слёз</li>
+            <li><i class="fas fa-shield-alt"></i>Ты всегда защищаешь и поддерживаешь своих друзей</li>
+            <li><i class="fas fa-handshake"></i>Ты никогда не предашь и всегда будешь честной</li>
+            <li><i class="fas fa-gem"></i>У тебя золотое сердце и добрая душа</li>
+            <li><i class="fas fa-infinity"></i>Ты просто незаменимый человек в моей жизни!</li>
+            <li><i class="fas fa-heart"></i>Ты всегда поддерживаешь меня в любых начинаниях</li>
+        </ul>
+    </section>
+
+    <section class="playlist">
+        <h2>Песни, которые ассоциируются с тобой</h2>
+        <div class="songs-container">
+            <div class="song">
+                <div class="song-cover">🎤</div>
+                <div class="song-title">i wanna be your girlfriend</div>
+                <div class="song-artist">girl in red</div>
+                <p class="song-description">Это та песня, которую мы слушали, как только познакомились</p>
+                <a href="https://music.yandex.ru/track/42980739?utm_source=web&utm_medium=copy_link" target="_blank" class="play-btn">
+                    <i class="fas fa-play"></i> Слушать в Яндекс.Музыке
+                </a>
+            </div>
+            <div class="song">
+                <div class="song-cover">🎸</div>
+                <div class="song-title">Чина</div>
+                <div class="song-artist">Ирина Кайратовна</div>
+                <p class="song-description">В памяти отложился забавный момент, когда мы слушали эту песню и подпевали вместе</p>
+                <a href="https://music.yandex.ru/track/114336240?utm_source=web&utm_medium=copy_link" target="_blank" class="play-btn">
+                    <i class="fas fa-play"></i> Слушать в Яндекс.Музыке
+                </a>
+            </div>
+            <div class="song">
+                <div class="song-cover">🎹</div>
+                <div class="song-title">только для тебя</div>
+                <div class="song-artist">Полматери</div>
+                <p class="song-description">Потому что некоторые вещи и чувства действительно только для тебя</p>
+                <a href="https://music.yandex.ru/track/117726871?utm_source=web&utm_medium=copy_link" target="_blank" class="play-btn">
+                    <i class="fas fa-play"></i> Слушать в Яндекс.Музыке
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="slider">
+        <h2>Наши прекрасные моменты</h2>
+        <div class="slider-container">
+            <div class="slides" id="slides">
+                <!-- ЗАМЕНИТЕ ЭТИ ССЫЛКИ НА ВАШИ ФОТОГРАФИИ -->
+                <div class="slide">
+                    <img src="photo_5461075798065808021_y (1).jpg" alt="Наше фото" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="photo_5461075798065808020_y.jpg" alt="Наше фото" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="photo_5461075798065808023_y.jpg" alt="Наше фото" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="photo_5461075798065808046_y.jpg" alt="Наше фото" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="photo_5461075798065808038_y.jpg" alt="Наше фото" class="slide-image">
+                </div>
+                <div class="slide">
+                    <img src="photo_5461075798065808032_y.jpg" alt="Наше фото" class="slide-image">
+                </div>
+            </div>
+            <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+            <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <section class="final">
+        <h2>Люблю тебя ❤</h2>
+        <p>Твоя Чоду)</p>
+    </section>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.getElementById('slides');
+        const totalSlides = 6;
+
+        function createDots() {
+            const dotsContainer = document.getElementById('sliderDots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateSlider();
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function startAutoSlide() {
+            setInterval(() => {
+                changeSlide(1);
+            }, 5000);
+        }
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 12;
+
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '♥';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 30) + 'px';
+                    heart.style.opacity = Math.random() * 0.6 + 0.4;
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, parseFloat(heart.style.animationDuration) * 1000);
+                }, i * 1200);
+            }
+        }
+
+        function createInteractiveHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'interactive-heart';
+            heart.innerHTML = '♥';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        }
+
+        function animateOnScroll() {
+            const elements = document.querySelectorAll(
+                '.message h2, .message-content, ' +
+                '.reasons h2, .reasons-list li, ' +
+                '.playlist h2, .song, ' +
+                '.slider h2, .slider-container, ' +
+                '.final h2, .final p'
+            );
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('reasons-list')) {
+                            entry.target.style.animation = 'fadeInLeft 1s ease forwards';
+                        } else {
+                            entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                        }
+                        
+                        if (entry.target.classList.contains('reasons-list')) {
+                            const items = entry.target.querySelectorAll('li');
+                            items.forEach((item, index) => {
+                                setTimeout(() => {
+                                    item.style.animation = 'fadeInLeft 0.8s ease forwards';
+                                }, index * 200);
+                            });
+                        }
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createDots();
+            startAutoSlide();
+            createHearts();
+            setInterval(createHearts, 15000);
+            
+            document.addEventListener('click', function(e) {
+                createInteractiveHeart(e.clientX, e.clientY);
+            });
+            
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
